@@ -1,0 +1,10 @@
+{
+  "name": "Check a number",
+  "short_name": "Check a number",
+  "id": "./",
+  "start_url": "./",
+  "display": "standalone",
+  "background_color": "#f5eeea",
+  "theme_color": "#f5eeea",
+  "icons": [{ "src": "icon.svg", "type": "image/svg+xml", "sizes": "any" }]
+}

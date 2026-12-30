@@ -1,0 +1,102 @@
+@inject IJSRuntime Js
+
+<AppFrame Name="check a number" HasData="false">
+    <h1>Is this number right?</h1>
+    <p class="intro">Type or paste a number to find typing errors. What you type isn't saved and doesn't leave your device.</p>
+
+    <div class="number">
+        <Input id="number" Label="Number" Immediate @bind-Value="_text" @bind-Value:after="Check" autocomplete="off" autocapitalize="characters" spellcheck="false" autofocus />
+    </div>
+    <div class="choices" role="group" aria-label="Kind of number">
+        <Chip Selected="_kind is null" SelectedChanged="() => Choose(null)">recognise it</Chip>
+        @foreach (var kind in NumberKind.All)
+        {
+            <Chip Selected="_kind == kind" SelectedChanged="() => Choose(kind)">@kind.Name</Chip>
+        }
+    </div>
+
+    <div class="results" role="status">
+        @if (_results.Count == 0 && !string.IsNullOrWhiteSpace(_text))
+        {
+            <Callout Title="This doesn't look like a number this app knows.">Is it complete? Choose a kind above to see what is missing.</Callout>
+        }
+        @foreach (var (kind, verdict) in _results)
+        {
+            <section class="result" @key="kind.Name">
+                <Callout Tone="@(verdict.IsValid ? Tone.Success : Tone.Danger)" Title="@($"{kind.Name}: {(verdict.IsValid ? "valid" : "not valid")}")" role="presentation">@(verdict.Error ?? kind.Checks)</Callout>
+                @if (verdict.IsValid)
+                {
+                    <dl>
+                        @foreach (var (label, value) in verdict.Facts)
+                        {
+                            <dt>@label</dt>
+                            <dd>@value</dd>
+                        }
+                        @foreach (var (label, value) in verdict.Forms)
+                        {
+                            <dt>@label</dt>
+                            <dd class="form">
+                                <code>@value</code>
+                                <Button Size="ButtonSize.Sm" Variant="ButtonVariant.Ghost" OnClick="() => CopyAsync(value)" aria-label="@($"Copy {value}")">@(_copied == value ? "copied" : "copy")</Button>
+                            </dd>
+                        }
+                    </dl>
+                }
+            </section>
+        }
+    </div>
+
+    <Table Caption="What is checked">
+        <thead><tr><th scope="col">Number</th><th scope="col">Example</th><th scope="col">Check</th></tr></thead>
+        <tbody>
+            @foreach (var kind in NumberKind.All)
+            {
+                <tr>
+                    <td>@kind.Name</td>
+                    <td class="example"><Button Size="ButtonSize.Sm" Variant="ButtonVariant.Ghost" OnClick="() => Try(kind)">@kind.Example</Button></td>
+                    <td>@kind.Checks</td>
+                </tr>
+            }
+        </tbody>
+    </Table>
+</AppFrame>
+
+@code {
+    private string? _text;
+    private string? _copied;
+    private NumberKind? _kind;
+    private IReadOnlyList<(NumberKind Kind, Verdict Verdict)> _results = [];
+
+    private void Check()
+    {
+        _copied = null;
+        _results = string.IsNullOrWhiteSpace(_text) ? []
+            : _kind is not { } kind ? NumberKind.Detect(_text)
+            : [(kind, kind.Check(Text.Compact(_text)))];
+    }
+
+    private void Choose(NumberKind? kind)
+    {
+        _kind = kind;
+        Check();
+    }
+
+    private void Try(NumberKind kind)
+    {
+        _text = kind.Example;
+        Choose(null);
+    }
+
+    private async Task CopyAsync(string value)
+    {
+        try
+        {
+            await Js.InvokeVoidAsync("navigator.clipboard.writeText", value);
+            _copied = value;
+        }
+        catch (JSException)
+        {
+            // The browser refused; the button doesn't say "copied", and the text can still be selected.
+        }
+    }
+}

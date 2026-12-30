@@ -1,0 +1,29 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <!-- The promise that the data stays here, kept by the browser: the page can only connect to its own site. -->
+  <meta http-equiv="Content-Security-Policy" content="connect-src 'self' data: blob:; img-src 'self' data: blob:; form-action 'none'; object-src 'none'" />
+  <meta name="description" content="Check an IBAN, a structured reference, a VAT number and more. What you type doesn't leave your device." />
+  <title>Check a number</title>
+  <!-- Relative, so the app works in any folder. -->
+  <base href="./" />
+  <link rel="icon" href="icon.svg" type="image/svg+xml" />
+  <link rel="manifest" href="manifest.webmanifest" />
+  <link rel="stylesheet" href="_content/CoCreative.Tokens/tokens.css" />
+  <link rel="stylesheet" href="_content/CoCreative.UI/fonts.css" />
+  <link rel="stylesheet" href="_content/CoCreative.UI/base.css" />
+  <link rel="stylesheet" href="_content/CoCreative.UI/cocreative.css" />
+  <link rel="stylesheet" href="Validator.styles.css" />
+  <script type="importmap"></script>
+  <link rel="preload" id="webassembly" />
+  <style>#blazor-error-ui { display: none; position: fixed; inset: auto 0 0; padding: 16px; background: var(--danger); color: var(--paper); }</style>
+</head>
+<body>
+  <div id="app"><p style="padding: 24px">Loading…</p></div>
+  <div id="blazor-error-ui">Something went wrong. <a href="" class="reload" style="color: inherit">Reload</a></div>
+  <script src="_framework/blazor.webassembly#[.{fingerprint}].js"></script>
+  <script>navigator.serviceWorker?.register("service-worker.js", { updateViaCache: "none" });</script>
+</body>
+</html>
