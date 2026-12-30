@@ -1,0 +1,35 @@
+<!DOCTYPE html>
+<!-- A test, without any data: can a page on this website talk to a program on the visitor's own computer, after the visitor
+     gave it a code? It only ever connects to this computer (127.0.0.1). -->
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <meta name="robots" content="noindex" />
+  <meta name="referrer" content="no-referrer" />
+  <meta http-equiv="Content-Security-Policy" content="default-src 'none'; style-src 'unsafe-inline'; script-src 'self'; connect-src http://127.0.0.1:*; form-action 'none'; base-uri 'none'" />
+  <title>Connection test</title>
+  <style>
+    body { font: 16px/1.5 system-ui; max-width: 44rem; margin: 2rem auto; padding: 0 1rem; color-scheme: light dark; }
+    form { display: flex; flex-wrap: wrap; gap: .5rem; align-items: end; margin: 1rem 0; } label { display: grid; } label.wide { flex: 1; }
+    input, button { font: inherit; padding: .4rem .6rem; } #port { width: 6rem; }
+    #status { padding: .25rem .75rem; border-left: 3px solid #999; } #status.on { border-color: #2a8a4a; } #status.off { border-color: #b3261e; }
+    #log { list-style: none; padding: 0; } #log li { margin: .5rem 0; padding: .5rem .75rem; border: 1px solid #8886; white-space: pre-wrap; }
+  </style>
+</head>
+<body>
+  <h1>Connection test</h1>
+  <p id="status">Not connected. Open the link that the test program shows, or enter its port and code.</p>
+  <form id="connect">
+    <label>Port <input id="port" inputmode="numeric" value="5230" /></label>
+    <label>Code <input id="code" autocomplete="off" spellcheck="false" placeholder="XXXX-XXXX" /></label>
+    <button>connect</button>
+  </form>
+  <ul id="log" aria-live="polite"></ul>
+  <form id="send" hidden>
+    <label class="wide">Message <input id="text" autocomplete="off" /></label>
+    <button>send</button>
+  </form>
+  <script src="test.js"></script>
+</body>
+</html>
