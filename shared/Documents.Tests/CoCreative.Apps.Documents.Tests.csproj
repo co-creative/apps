@@ -1,0 +1,13 @@
+<Project Sdk="Microsoft.NET.Sdk">
+
+  <PropertyGroup>
+    <OutputType>Exe</OutputType>
+  </PropertyGroup>
+
+  <ItemGroup>
+    <PackageReference Include="Net.Code.Pdf.Templating" />
+    <PackageReference Include="TUnit" />
+    <ProjectReference Include="..\Documents\CoCreative.Apps.Documents.csproj" />
+  </ItemGroup>
+
+</Project>

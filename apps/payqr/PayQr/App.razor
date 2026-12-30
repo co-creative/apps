@@ -1,0 +1,6 @@
+@* One page, but it needs the router: QuickGrid sorts by links, which without it load the page again. *@
+<Router AppAssembly="typeof(App).Assembly">
+    <Found Context="route">
+        <RouteView RouteData="route" />
+    </Found>
+</Router>

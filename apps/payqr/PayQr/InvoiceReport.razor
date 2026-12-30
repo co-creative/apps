@@ -1,0 +1,56 @@
+@* Shows how an invoice was read, so the user can judge how far to trust the result. *@
+<details class="report">
+    <summary>How this was read</summary>
+    <ol>
+        @foreach (var step in Invoice.Steps)
+        {
+            <li><strong>@step.Name</strong> @step.Result <span class="time">@Time(step.Duration)</span></li>
+        }
+    </ol>
+    @if (Invoice.Evidence.Count > 0)
+    {
+        <div class="cc-table-wrap">
+            <table class="cc-table">
+                <caption class="cc-table-caption">Where each value was found</caption>
+                <thead><tr><th scope="col">Value</th><th scope="col">Line on the invoice</th><th scope="col">Certainty</th></tr></thead>
+                <tbody>
+                    @foreach (var (field, label, certainty) in Fields())
+                    {
+                        <tr>
+                            <td>@label</td>
+                            <td>@(Invoice.Evidence.GetValueOrDefault(field) ?? "not found")</td>
+                            <td>@(Invoice.Evidence.ContainsKey(field) ? certainty : "")</td>
+                        </tr>
+                    }
+                </tbody>
+            </table>
+        </div>
+    }
+    @if (Invoice.Text.Length > 0)
+    {
+        <details>
+            <summary>All text that was read</summary>
+            <pre>@Invoice.Text</pre>
+        </details>
+    }
+    <p>All of this happened in your browser. The invoice and this report aren't saved.</p>
+</details>
+
+@code {
+    [Parameter, EditorRequired] public Invoice Invoice { get; set; } = null!;
+
+    private IEnumerable<(string Field, string Label, string Certainty)> Fields()
+    {
+        const string guess = "a guess: compare it";
+        yield return (nameof(Invoice.SupplierName), "Name", guess);
+        yield return (nameof(Invoice.Ibans), "Account number", "check digits are right");
+        yield return (nameof(Invoice.Amount), "Amount", guess);
+        yield return (nameof(Invoice.Reference), "Reference",
+            Net.Code.Qr.EpcRemittance.TryParseStructured(Invoice.Reference, out _) ? "check digits are right" : "the invoice number: compare it");
+        yield return (nameof(Invoice.Number), "Invoice number", guess);
+        yield return (nameof(Invoice.IssueDate), "Invoice date", guess);
+        yield return (nameof(Invoice.DueDate), "Due date", guess);
+    }
+
+    private static string Time(TimeSpan duration) => duration == TimeSpan.Zero ? "" : $"{Math.Max(1, (int)duration.TotalMilliseconds)} ms";
+}

@@ -1,0 +1,20 @@
+<Project>
+  <!-- What every app (a Blazor WebAssembly project) needs. -->
+  <PropertyGroup Condition="'$(UsingMicrosoftNETSdkBlazorWebAssembly)' == 'true'">
+    <!-- SQLitePCLRaw declares varargs functions (sqlite3_config, sqlite3_db_config) that it never calls here. -->
+    <MSBuildWarningsAsMessages>$(MSBuildWarningsAsMessages);WASM0001</MSBuildWarningsAsMessages>
+    <ServiceWorkerAssetsManifest>service-worker-assets.js</ServiceWorkerAssetsManifest>
+  </PropertyGroup>
+
+  <ItemGroup Condition="'$(UsingMicrosoftNETSdkBlazorWebAssembly)' == 'true'">
+    <!-- Dependencies of Net.Code.ADONet for SQL Server. Not marked trimmable, so kept whole by default; no app uses them. -->
+    <TrimmableAssembly Include="Microsoft.Data.SqlClient;Microsoft.Data.SqlClient.Extensions.Abstractions;Microsoft.Data.SqlClient.Internal.Logging;Microsoft.SqlServer.Server;System.Configuration.ConfigurationManager" />
+    <ServiceWorker Include="wwwroot\service-worker.js" PublishedContent="$(MSBuildThisFileDirectory)shared\Shell\service-worker.published.js" />
+  </ItemGroup>
+
+  <!-- SQLite is a static WebAssembly library that only the wasm-tools workload links. Without it an app would build and then
+       fail in the browser. -->
+  <Target Name="RequireWasmTools" BeforeTargets="_CheckBrowserWorkloadNeededButNotAvailable" Condition="'$(UsingMicrosoftNETSdkBlazorWebAssembly)' == 'true' and '$(WasmNativeWorkloadAvailable)' != 'true'">
+    <Error Text="The apps need the wasm-tools workload, which links SQLite: dotnet workload install wasm-tools" />
+  </Target>
+</Project>

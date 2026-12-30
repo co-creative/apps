@@ -1,0 +1,10 @@
+{
+  "name": "Pay by QR",
+  "short_name": "Pay by QR",
+  "id": "./",
+  "start_url": "./",
+  "display": "standalone",
+  "background_color": "#f5eeea",
+  "theme_color": "#f5eeea",
+  "icons": [{ "src": "icon.svg", "type": "image/svg+xml", "sizes": "any" }]
+}

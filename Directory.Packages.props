@@ -1,0 +1,18 @@
+<Project>
+  <PropertyGroup>
+    <ManagePackageVersionsCentrally>true</ManagePackageVersionsCentrally>
+  </PropertyGroup>
+  <ItemGroup>
+    <PackageVersion Include="CoCreative.UI" Version="2.0.0-preview.6" />
+    <PackageVersion Include="Microsoft.AspNetCore.Components.Gateway" Version="11.0.1" />
+    <PackageVersion Include="Microsoft.AspNetCore.Components.QuickGrid" Version="11.0.1" />
+    <PackageVersion Include="Microsoft.AspNetCore.Components.Web" Version="11.0.1" />
+    <PackageVersion Include="Microsoft.AspNetCore.Components.WebAssembly" Version="11.0.1" />
+    <PackageVersion Include="Microsoft.Data.Sqlite" Version="11.0.1" />
+    <PackageVersion Include="Net.Code.ADONet" Version="8.2.0" />
+    <PackageVersion Include="Net.Code.Pdf.Templating" Version="1.6.0" />
+    <PackageVersion Include="Net.Code.Qr" Version="0.1.0-preview.1" />
+    <PackageVersion Include="PdfPig" Version="0.1.15" />
+    <PackageVersion Include="TUnit" Version="1.96.0" />
+  </ItemGroup>
+</Project>

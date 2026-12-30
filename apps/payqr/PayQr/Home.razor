@@ -1,0 +1,166 @@
+@page "/"
+@inject PaymentStore Store
+@inject AppDatabase Database
+@inject InvoiceReader Reader
+@inject FileDownload Download
+@implements IDisposable
+
+<AppFrame Name="pay by QR">
+    <h1>Pay an invoice by QR code</h1>
+    <p class="intro">Drop an invoice, check the details, and scan the code with your banking app. The invoice doesn't leave your device.</p>
+
+    <div class="columns">
+        <section aria-label="Payment details">
+            <label class="drop @(_reading is null ? "" : "busy")">
+                <strong>Choose or drop an invoice</strong>
+                <span>PDF, electronic invoice (XML) or photo</span>
+                <InputFile OnChange="ReadInvoiceAsync" accept=".pdf,.xml,image/*" disabled="@(_reading is not null)" />
+            </label>
+            <div role="status">
+                @if (_reading is not null)
+                {
+                    <p>@_reading</p>
+                }
+                @foreach (var note in _notes)
+                {
+                    <Callout Tone="note.Tone" Title="@note.Text" />
+                }
+            </div>
+
+            @if (_invoice is not null)
+            {
+                <InvoiceReport Invoice="_invoice" />
+            }
+
+            <div class="fields">
+                <Input id="name" Label="Name of the payee" Immediate @bind-Value="_form.Name" @bind-Value:after="Check" Error="@Error(nameof(_form.Name))" maxlength="70" autocomplete="off" />
+                @if (_names.Count > 1 || IsNameOnInvoice)
+                {
+                    <div class="choices" role="group" aria-label="Names on the invoice">
+                        @if (_names.Count > 1)
+                        {
+                            @foreach (var name in _names)
+                            {
+                                <Chip Selected="_form.Name == name" SelectedChanged="() => ChooseName(name)">@name</Chip>
+                            }
+                        }
+                        @if (IsNameOnInvoice)
+                        {
+                            <Button Size="ButtonSize.Sm" Variant="ButtonVariant.Ghost" OnClick="ThisIsMeAsync">this is me, not the payee</Button>
+                        }
+                    </div>
+                }
+                <Input id="iban" Label="Account number (IBAN)" Immediate @bind-Value="_form.Iban" @bind-Value:after="CheckIban" Error="@Error(nameof(_form.Iban))" autocomplete="off" spellcheck="false" />
+                @if (_ibans.Count > 1)
+                {
+                    <div class="choices" role="group" aria-label="Account numbers on the invoice">
+                        @foreach (var iban in _ibans)
+                        {
+                            <Chip Selected="_form.Iban == iban" SelectedChanged="() => ChooseIban(iban)">@iban</Chip>
+                        }
+                    </div>
+                }
+                <Input id="amount" Label="Amount in euro" Immediate @bind-Value="_form.Amount" @bind-Value:after="Check" Error="@Error(nameof(_form.Amount))" Hint="Empty: you fill it in in your banking app." inputmode="decimal" autocomplete="off" />
+                <Input id="reference" Label="Reference" Immediate @bind-Value="_form.Reference" @bind-Value:after="Check" Error="@Error(nameof(_form.Reference))" Hint="A structured reference (+++…+++ or RF…) or a short text." autocomplete="off" />
+                <Input id="bic" Label="BIC (optional)" Immediate @bind-Value="_form.Bic" @bind-Value:after="Check" Error="@Error(nameof(_form.Bic))" autocomplete="off" spellcheck="false" />
+                <div class="cc-input">
+                    <label for="due" class="cc-input-label">Due date (optional)</label>
+                    <input id="due" type="date" class="cc-input-field" @bind="_form.DueDate" />
+                </div>
+                <Input id="number" Label="Invoice number (optional)" @bind-Value="_form.Number" Hint="Only for your own overview." autocomplete="off" />
+                <div class="cc-input">
+                    <label for="issued" class="cc-input-label">Invoice date (optional)</label>
+                    <input id="issued" type="date" class="cc-input-field" @bind="_form.IssueDate" />
+                </div>
+            </div>
+            <Button Variant="ButtonVariant.Ghost" OnClick="Clear">start again</Button>
+            @if (_ownNames.Count > 0)
+            {
+                <div class="own">
+                    <span>Never the payee, because it's you:</span>
+                    @foreach (var name in _ownNames)
+                    {
+                        <span>@name <Button Size="ButtonSize.Sm" Variant="ButtonVariant.Ghost" OnClick="() => ForgetAsync(name)">forget</Button></span>
+                    }
+                </div>
+            }
+        </section>
+
+        <section class="payment" aria-label="Payment code">
+            @if (_payment is null)
+            {
+                <p class="empty">The code appears here when the name and the account number are filled in.</p>
+            }
+            else
+            {
+                <img src="@_image" alt="Payment code for @_payment.Name" />
+                <dl>
+                    <dt>To</dt><dd>@_payment.Name</dd>
+                    <dt>Account</dt><dd>@_payment.Iban.ToString("F")</dd>
+                    <dt>Amount</dt><dd>@(_payment.Amount is { } amount ? "€ " + Format.Amount(amount) : "to fill in")</dd>
+                    <dt>Reference</dt><dd>@(_payment.Remittance?.Value ?? "none")</dd>
+                </dl>
+                @if (Earlier() is { } earlier)
+                {
+                    <Callout Tone="Tone.Warning" Title="You may have paid this already">
+                        A payment with the same account number and reference was marked as paid on @Format.Date(earlier.Paid!.Value).
+                    </Callout>
+                }
+                <div class="actions">
+                    <Button Variant="ButtonVariant.Primary" OnClick="() => SaveAsync(isPaid: true)">mark as paid</Button>
+                    <Button OnClick="() => SaveAsync(isPaid: false)">save for later</Button>
+                    <Button Variant="ButtonVariant.Ghost" OnClick="DownloadAsync">download code</Button>
+                </div>
+            }
+        </section>
+    </div>
+
+    @if (_storageError is not null)
+    {
+        <Callout Tone="Tone.Danger" Title="@_storageError">You can still make a code, but it isn't saved.</Callout>
+    }
+
+    @if (_payments.Count > 0)
+    {
+        <section aria-labelledby="payments">
+            <h2 id="payments">Your payments</h2>
+            <div class="cc-table-wrap">
+                <QuickGrid Items="_rows" ItemKey="p => p.Id" Class="cc-table" Theme="none">
+                    <TemplateColumn Title="Status" SortBy="_byStatus">
+                        @if (context.Paid is { } paid)
+                        {
+                            <Chip Tone="Tone.Success">paid @Format.Date(paid)</Chip>
+                        }
+                        else if (context.Due < Today)
+                        {
+                            <Chip Tone="Tone.Danger">overdue</Chip>
+                        }
+                        else
+                        {
+                            <Chip>to pay</Chip>
+                        }
+                    </TemplateColumn>
+                    <TemplateColumn Title="Due" SortBy="_byDue">@(context.Due is { } due ? Format.Date(due) : "")</TemplateColumn>
+                    <TemplateColumn Title="Payee" SortBy="_byName">@context.Name</TemplateColumn>
+                    <TemplateColumn Title="Amount" SortBy="_byAmount" Align="Align.End" Class="cc-num">@(context.Amount is { } amount ? Format.Amount(amount) : "")</TemplateColumn>
+                    <TemplateColumn Title="Reference">@context.Reference</TemplateColumn>
+                    <TemplateColumn Title="Invoice">@context.Number</TemplateColumn>
+                    <TemplateColumn Title="Actions">
+                        <div class="row-actions">
+                            <Button Size="ButtonSize.Sm" OnClick="() => Show(context)">show code</Button>
+                            <Button Size="ButtonSize.Sm" OnClick="() => SetPaidAsync(context, context.Paid is null)">@(context.Paid is null ? "mark as paid" : "not paid")</Button>
+                            @if (_deleting == context.Id)
+                            {
+                                <Button Size="ButtonSize.Sm" OnClick="() => DeleteAsync(context)">really delete</Button>
+                            }
+                            else
+                            {
+                                <Button Size="ButtonSize.Sm" Variant="ButtonVariant.Ghost" OnClick="() => _deleting = context.Id">delete</Button>
+                            }
+                        </div>
+                    </TemplateColumn>
+                </QuickGrid>
+            </div>
+        </section>
+    }
+</AppFrame>

@@ -1,0 +1,10 @@
+.report { margin: var(--space-4) 0; padding: var(--space-3) var(--space-4); background: var(--surface); border: var(--border-hair) solid var(--line); }
+summary { cursor: pointer; font-weight: 600; }
+summary:focus-visible { outline: 2px solid var(--focus); outline-offset: 2px; }
+ol { padding-left: var(--space-6); }
+li { margin-bottom: var(--space-2); }
+li strong { display: block; font-weight: 600; }
+.time { color: var(--ink-muted); font-size: 14px; white-space: nowrap; }
+td { overflow-wrap: anywhere; }
+pre { max-height: 320px; overflow: auto; white-space: pre-wrap; font-family: var(--font-mono); font-size: 13px; line-height: 20px; }
+p { color: var(--ink-muted); }

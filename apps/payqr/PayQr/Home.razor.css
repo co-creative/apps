@@ -1,0 +1,20 @@
+.intro { max-width: 65ch; color: var(--ink-muted); }
+.columns { display: grid; grid-template-columns: minmax(0, 3fr) minmax(0, 2fr); gap: var(--space-8); align-items: start; margin-bottom: var(--space-8); }
+.drop { position: relative; display: flex; flex-direction: column; align-items: center; gap: var(--space-1); padding: var(--space-8) var(--space-4); margin-bottom: var(--space-4); border: 2px dashed var(--line-strong); background: var(--surface); text-align: center; }
+.drop:hover, .drop:focus-within { border-color: var(--rosewood); }
+.drop:focus-within { outline: 2px solid var(--focus); outline-offset: 2px; }
+.drop.busy { opacity: .6; }
+.drop span { color: var(--ink-muted); }
+.drop ::deep input { position: absolute; inset: 0; width: 100%; height: 100%; opacity: 0; cursor: pointer; }
+.fields { display: grid; gap: var(--space-4); margin: var(--space-4) 0; }
+.choices, .actions, .row-actions { display: flex; flex-wrap: wrap; gap: var(--space-2); }
+.own { display: flex; flex-wrap: wrap; align-items: center; gap: var(--space-2); margin-top: var(--space-4); color: var(--ink-muted); }
+.payment { padding: var(--space-6); background: var(--surface); border: var(--border-hair) solid var(--line); }
+/* White in the dark theme too: many scanners need dark modules on a light background. */
+.payment img { display: block; width: 100%; max-width: 320px; margin: 0 auto; background: #fff; image-rendering: pixelated; }
+.payment .empty { margin: var(--space-12) 0; text-align: center; color: var(--ink-muted); }
+dl { display: grid; grid-template-columns: auto minmax(0, 1fr); gap: var(--space-1) var(--space-4); margin: var(--space-4) 0; }
+dt { color: var(--ink-muted); }
+dd { margin: 0; overflow-wrap: anywhere; }
+.actions { margin-top: var(--space-4); }
+@media (max-width: 800px) { .columns { grid-template-columns: minmax(0, 1fr); } }

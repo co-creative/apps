@@ -1,0 +1,16 @@
+bin/
+obj/
+.vs/
+*.user
+TestResults/
+node_modules/
+
+# The built site (tools/Build-Site.ps1)
+/_site/
+/artifacts/
+
+# Tesseract.js, its languages and pdf.js, put here by tools/Restore-Ocr.ps1
+/shared/Documents/wwwroot/lib/
+
+# Real invoices for tools/InvoiceCheck: private, never commit them
+/invoice-samples/

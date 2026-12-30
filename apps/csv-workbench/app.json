@@ -1,0 +1,6 @@
+{
+  "title": "CSV workbench",
+  "description": "Open a CSV file, clean it, query it with SQL and save the result.",
+  "libraries": ["netcsv", "netdata"],
+  "status": "planned"
+}

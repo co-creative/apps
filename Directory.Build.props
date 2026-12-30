@@ -1,0 +1,15 @@
+<Project>
+  <PropertyGroup>
+    <TargetFramework>net11.0</TargetFramework>
+    <Nullable>enable</Nullable>
+    <ImplicitUsings>enable</ImplicitUsings>
+    <TreatWarningsAsErrors>true</TreatWarningsAsErrors>
+    <IsPackable>false</IsPackable>
+    <!-- Reports reflection that trimming would break. Blazor hides those warnings by default. -->
+    <EnableTrimAnalyzer Condition="!$(MSBuildProjectName.EndsWith('.Tests'))">true</EnableTrimAnalyzer>
+    <!-- For the apps. Here and not in Directory.Build.targets: the SDK reads these before that file. -->
+    <OverrideHtmlAssetPlaceholders>true</OverrideHtmlAssetPlaceholders>
+    <!-- GitHub Pages compresses responses itself and never serves .br or .gz files. -->
+    <CompressionEnabled>false</CompressionEnabled>
+  </PropertyGroup>
+</Project>

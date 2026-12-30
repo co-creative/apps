@@ -1,0 +1,6 @@
+{
+  "title": "Finance explorer",
+  "description": "Open your transactions and see where the money goes.",
+  "libraries": ["netdata", "netcsv"],
+  "status": "planned"
+}

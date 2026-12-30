@@ -1,0 +1,17 @@
+<Solution>
+  <Folder Name="/apps/" />
+  <Folder Name="/apps/payqr/">
+    <Project Path="apps/payqr/PayQr.Tests/PayQr.Tests.csproj" />
+    <Project Path="apps/payqr/PayQr/PayQr.csproj" />
+  </Folder>
+  <Folder Name="/shared/">
+    <Project Path="shared/Documents.Tests/CoCreative.Apps.Documents.Tests.csproj" />
+    <Project Path="shared/Documents/CoCreative.Apps.Documents.csproj" />
+    <Project Path="shared/Shell/CoCreative.Apps.Shell.csproj" />
+    <Project Path="shared/Storage.Tests/CoCreative.Apps.Storage.Tests.csproj" />
+    <Project Path="shared/Storage/CoCreative.Apps.Storage.csproj" />
+  </Folder>
+  <Folder Name="/tools/">
+    <Project Path="tools/InvoiceCheck/InvoiceCheck.csproj" />
+  </Folder>
+</Solution>

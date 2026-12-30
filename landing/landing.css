@@ -1,0 +1,20 @@
+main { max-width: 1160px; margin: 0 auto; padding: var(--space-12) var(--space-6); }
+header { margin-bottom: var(--space-12); }
+h1 { margin: var(--space-8) 0 var(--space-2); }
+header p { max-width: 60ch; margin: 0; font-size: 18px; line-height: 28px; color: var(--ink-muted); }
+.tiles { list-style: none; margin: 0; padding: 0; display: grid; grid-template-columns: repeat(auto-fill, minmax(min(280px, 100%), 1fr)); gap: var(--space-4); }
+.tile { position: relative; display: flex; flex-direction: column; gap: var(--space-3); min-height: 220px; box-sizing: border-box; padding: var(--space-6); background: var(--surface); border: var(--border-hair) solid var(--line); }
+.tile svg { width: 48px; height: 48px; }
+.tile h2 { margin: 0; font-size: 22px; line-height: 28px; }
+.tile p { margin: 0; flex: 1; }
+.tile a { color: inherit; text-decoration: none; }
+/* The link covers the tile, and its name stays short for a screen reader. */
+.tile a::after { content: ""; position: absolute; inset: 0; }
+.tile:has(a:hover) { border-color: var(--rosewood); }
+.tile a:focus-visible { outline: none; }
+.tile a:focus-visible::after { outline: 2px solid var(--focus); outline-offset: 2px; }
+.tile .meta { flex: none; font-family: var(--font-mono); font-size: 13px; line-height: 18px; color: var(--ink-muted); }
+.tile.planned { background: none; border-style: dashed; }
+.tile.planned svg, .tile.planned h2 { opacity: .7; }
+footer { margin-top: var(--space-12); color: var(--ink-muted); }
+footer a { color: var(--rosewood-text); }

@@ -1,0 +1,5 @@
+p { max-width: 65ch; color: var(--ink-muted); }
+.data-actions { display: flex; flex-wrap: wrap; gap: var(--space-3); margin-bottom: var(--space-4); }
+label { position: relative; overflow: hidden; }
+label:focus-within { outline: 2px solid var(--focus); outline-offset: 2px; }
+label ::deep input { position: absolute; inset: 0; opacity: 0; cursor: pointer; }

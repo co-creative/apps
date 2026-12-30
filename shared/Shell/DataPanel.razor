@@ -1,0 +1,73 @@
+@* Back up and restore the app's database. The data is only in this browser, so this is the user's only copy. *@
+@inject AppDatabase Database
+@inject FileDownload Download
+
+<section aria-labelledby="your-data">
+    <h2 id="your-data" class="h3">Your data</h2>
+    <p>Everything stays in this browser; nothing is sent anywhere. Clearing the browser's data also removes it, so make a backup now and then.</p>
+    <div class="data-actions">
+        <Button OnClick="BackUpAsync">download backup</Button>
+        <label class="cc-btn cc-btn-secondary">
+            restore backup
+            <InputFile OnChange="ChooseAsync" accept=".db" />
+        </label>
+    </div>
+    @if (_backup is not null)
+    {
+        <Callout Tone="Tone.Warning" Title="Replace everything in this app by this backup?">
+            <p>What you have now in this app is lost.</p>
+            <Button OnClick="RestoreAsync">replace my data</Button>
+            <Button Variant="ButtonVariant.Ghost" OnClick="() => _backup = null">cancel</Button>
+        </Callout>
+    }
+    <div role="status">
+        @if (_message is not null)
+        {
+            <Callout Tone="_tone" Title="@_message" />
+        }
+    </div>
+</section>
+
+@code {
+    private const long MaxBytes = 200 * 1024 * 1024;
+    private byte[]? _backup;
+    private string? _message;
+    private Tone _tone;
+
+    private Task BackUpAsync() => TryAsync(null, async () =>
+        await Download.SaveAsync($"{Database.App}-{DateTime.Now:yyyy-MM-dd}.db", "application/vnd.sqlite3", await Database.ExportAsync()));
+
+    private Task ChooseAsync(InputFileChangeEventArgs e) => e.FileCount == 0 ? Task.CompletedTask : TryAsync(null, async () =>
+    {
+        if (e.File.Size > MaxBytes)
+        {
+            throw new StorageException("This file is too large to be a backup.");
+        }
+
+        using var content = new MemoryStream();
+        await using var file = e.File.OpenReadStream(MaxBytes);
+        await file.CopyToAsync(content);
+        _backup = content.ToArray();
+    });
+
+    private Task RestoreAsync() => TryAsync("The backup is restored.", async () =>
+    {
+        var backup = _backup!;
+        _backup = null;
+        await Database.ImportAsync(backup);
+    });
+
+    private async Task TryAsync(string? success, Func<Task> action)
+    {
+        _message = null;
+        try
+        {
+            await action();
+            (_message, _tone) = (success, Tone.Success);
+        }
+        catch (StorageException e)
+        {
+            (_message, _tone) = (e.Message, Tone.Danger);
+        }
+    }
+}

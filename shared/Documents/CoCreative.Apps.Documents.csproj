@@ -1,0 +1,14 @@
+<Project Sdk="Microsoft.NET.Sdk.Razor">
+
+  <ItemGroup>
+    <SupportedPlatform Include="browser" />
+    <PackageReference Include="Microsoft.AspNetCore.Components.Web" />
+    <PackageReference Include="Net.Code.Qr" />
+    <PackageReference Include="PdfPig" />
+  </ItemGroup>
+
+  <Target Name="RequireOcrFiles" BeforeTargets="BeforeBuild" Condition="!Exists('$(MSBuildThisFileDirectory)wwwroot\lib\tesseract\tesseract.esm.min.js')">
+    <Error Text="Tesseract.js and pdf.js are missing. Run tools/Restore-Ocr.ps1 (needs Node.js)." />
+  </Target>
+
+</Project>

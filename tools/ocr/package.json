@@ -1,0 +1,11 @@
+{
+  "name": "ocr-files",
+  "private": true,
+  "description": "The versions of the text recognition in shared/Documents. Installed by tools/Restore-Ocr.ps1.",
+  "dependencies": {
+    "@tesseract.js-data/fra": "1.0.0",
+    "@tesseract.js-data/nld": "1.0.0",
+    "pdfjs-dist": "6.5.438",
+    "tesseract.js": "7.0.0"
+  }
+}

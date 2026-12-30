@@ -1,0 +1,27 @@
+<Project Sdk="Microsoft.NET.Sdk.BlazorWebAssembly">
+
+  <PropertyGroup>
+    <!-- dotnet run answers / with index.html. -->
+    <StaticWebAssetSpaFallbackEnabled>true</StaticWebAssetSpaFallbackEnabled>
+    <!-- The app formats amounts and dates itself (Format.cs): no culture data to download. -->
+    <InvariantGlobalization>true</InvariantGlobalization>
+    <!-- The code Razor generates for the framework's Router, about its parameter NotFoundPage, which isn't used here. -->
+    <NoWarn>$(NoWarn);IL2111</NoWarn>
+  </PropertyGroup>
+
+  <ItemGroup>
+    <PackageReference Include="CoCreative.UI" />
+    <PackageReference Include="Microsoft.AspNetCore.Components.Gateway" PrivateAssets="all" />
+    <PackageReference Include="Microsoft.AspNetCore.Components.QuickGrid" />
+    <PackageReference Include="Microsoft.AspNetCore.Components.WebAssembly" />
+    <PackageReference Include="Net.Code.ADONet" />
+    <PackageReference Include="Net.Code.Qr" />
+  </ItemGroup>
+
+  <ItemGroup>
+    <ProjectReference Include="..\..\..\shared\Documents\CoCreative.Apps.Documents.csproj" />
+    <ProjectReference Include="..\..\..\shared\Shell\CoCreative.Apps.Shell.csproj" />
+    <ProjectReference Include="..\..\..\shared\Storage\CoCreative.Apps.Storage.csproj" />
+  </ItemGroup>
+
+</Project>

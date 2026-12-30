@@ -1,0 +1,4 @@
+.app-header { max-width: 1160px; margin: 0 auto; padding: 0 var(--space-6); }
+.app-main { max-width: 1160px; margin: 0 auto; padding: var(--space-8) var(--space-6); }
+.app-footer { max-width: 1160px; margin: var(--space-12) auto 0; padding: var(--space-6); border-top: var(--border-hair) solid var(--line); }
+@media (max-width: 640px) { .app-header { padding: 0 var(--space-4); } .app-main { padding: var(--space-6) var(--space-4); } .app-footer { padding: var(--space-6) var(--space-4); } }

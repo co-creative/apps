@@ -1,0 +1,7 @@
+{
+  "title": "Pay by QR",
+  "description": "Drop an invoice, check the details, and scan the code with your banking app.",
+  "libraries": ["netqr", "netdata"],
+  "status": "preview",
+  "project": "PayQr/PayQr.csproj"
+}

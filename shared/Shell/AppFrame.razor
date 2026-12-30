@@ -1,0 +1,15 @@
+@* What every app has around its content: the header, which leads back to all apps, and the user's data at the bottom. *@
+<div class="app-header"><SiteHeader Product="@Name" BrandHref="../" NavLabel="Apps">
+    <a href="../">all apps</a>
+</SiteHeader></div>
+<main class="app-main">
+    @ChildContent
+</main>
+<footer class="app-footer">
+    <DataPanel />
+</footer>
+
+@code {
+    [Parameter, EditorRequired] public string Name { get; set; } = "";
+    [Parameter, EditorRequired] public RenderFragment ChildContent { get; set; } = null!;
+}
