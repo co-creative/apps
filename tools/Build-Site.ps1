@@ -49,6 +49,4 @@ $list = "<ul class=`"tiles`">`n$($tiles -join "`n")`n    </ul>"
 $page = (Get-Content "$root/landing/index.html" -Raw) -replace '(?s)<!-- tools/Build-Site.*?<!-- tiles -->', $list.Replace('$', '$$')
 Set-Content "$Output/index.html" $page -NoNewline
 Copy-Item "$root/landing/landing.css" $Output
-# A temporary test, not linked from anywhere.
-Copy-Item "$root/connection-test" $Output -Recurse
 Write-Host "Built $Output"
