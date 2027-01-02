@@ -59,6 +59,17 @@ public class PaymentFormTests
         await Assert.That(amount).IsEqualTo(decimal.Parse(expected, CultureInfo.InvariantCulture));
     }
 
+    [Test]
+    public async Task A_saved_account_that_is_refused_now_is_shown_with_its_error()
+    {
+        // The check digits are right, but a Belgian account has digits only. Earlier versions accepted it.
+        var form = PaymentForm.From(new Payment(1, "Peeters BV", "BE32ABCD12345678", null, 100, null, null, null, null, null));
+
+        await Assert.That(form.Iban).IsEqualTo("BE32ABCD12345678");
+        await Assert.That(form.Check(out var errors)).IsNull();
+        await Assert.That(errors.Keys).Contains(nameof(PaymentForm.Iban));
+    }
+
     private static PaymentForm Form() => new()
     {
         Name = "Peeters BV",

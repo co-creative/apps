@@ -4,7 +4,9 @@ using CoCreative.Apps.Storage;
 using CoCreative.UI;
 using Microsoft.AspNetCore.Components.Forms;
 using Microsoft.AspNetCore.Components.QuickGrid;
-using Net.Code.Qr;
+using Net.Code.Barcodes;
+using Net.Code.EpcQr;
+using Net.Code.Identifiers;
 
 namespace PayQr;
 
@@ -54,7 +56,7 @@ public sealed partial class Home
     private void Check()
     {
         _payment = _form.Check(out _errors);
-        _image = _payment?.ToQrCode().ToDataUri(new QrImageOptions { ModuleSize = 8 });
+        _image = _payment?.ToQrCode().ToDataUri(new BarcodeImageOptions { ModuleSize = 8 });
     }
 
     /// <summary>A known account number fills in the name used before.</summary>

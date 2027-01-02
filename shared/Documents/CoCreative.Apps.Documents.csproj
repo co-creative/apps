@@ -3,7 +3,7 @@
   <ItemGroup>
     <SupportedPlatform Include="browser" />
     <PackageReference Include="Microsoft.AspNetCore.Components.Web" />
-    <PackageReference Include="Net.Code.Qr" />
+    <PackageReference Include="Net.Code.Identifiers" />
     <PackageReference Include="PdfPig" />
   </ItemGroup>
 

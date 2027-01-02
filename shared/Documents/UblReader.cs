@@ -1,7 +1,8 @@
 using System.Globalization;
 using System.Xml;
 using System.Xml.Linq;
-using Net.Code.Qr;
+using Net.Code.Identifiers;
+using Net.Code.Identifiers.Belgium;
 
 namespace CoCreative.Apps.Documents;
 

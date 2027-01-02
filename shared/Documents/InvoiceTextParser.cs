@@ -1,6 +1,7 @@
 using System.Globalization;
 using System.Text.RegularExpressions;
-using Net.Code.Qr;
+using Net.Code.Identifiers;
+using Net.Code.Identifiers.Belgium;
 
 namespace CoCreative.Apps.Documents;
 
@@ -209,9 +210,9 @@ public static partial class InvoiceTextParser
             foreach (Match match in Communication().Matches(segment.Text))
             {
                 var written = $"+++{match.Groups[1].Value}/{match.Groups[2].Value}/{match.Groups[3].Value}+++";
-                if (BelgianStructuredCommunication.TryParse(written, out var communication))
+                if (StructuredCommunication.TryParse(written, out var communication))
                 {
-                    return new(communication.ToString(), segment.Text);
+                    return new(communication.ToString("F"), segment.Text);
                 }
 
                 wrong ??= written;

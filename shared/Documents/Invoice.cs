@@ -1,4 +1,4 @@
-using Net.Code.Qr;
+using Net.Code.Identifiers;
 
 namespace CoCreative.Apps.Documents;
 

@@ -46,7 +46,7 @@
         yield return (nameof(Invoice.Ibans), "Account number", "check digits are right");
         yield return (nameof(Invoice.Amount), "Amount", guess);
         yield return (nameof(Invoice.Reference), "Reference",
-            Net.Code.Qr.EpcRemittance.TryParseStructured(Invoice.Reference, out _) ? "check digits are right" : "the invoice number: compare it");
+            Net.Code.EpcQr.EpcRemittance.TryParseStructured(Invoice.Reference, out _) ? "check digits are right" : "the invoice number: compare it");
         yield return (nameof(Invoice.Number), "Invoice number", guess);
         yield return (nameof(Invoice.IssueDate), "Invoice date", guess);
         yield return (nameof(Invoice.DueDate), "Due date", guess);

@@ -1,7 +1,7 @@
 using System.Globalization;
 using CoCreative.Apps.Storage;
 using Net.Code.ADONet;
-using Net.Code.Qr;
+using Net.Code.EpcQr;
 
 namespace PayQr;
 

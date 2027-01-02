@@ -1,5 +1,7 @@
 using CoCreative.Apps.Storage;
-using Net.Code.Qr;
+using Net.Code.EpcQr;
+using Net.Code.Identifiers;
+using Net.Code.Identifiers.Belgium;
 
 namespace PayQr.Tests;
 
@@ -10,7 +12,7 @@ public class PaymentStoreTests
         Name = "Peeters BV",
         Iban = Iban.Parse("BE71 0961 2345 6769"),
         Amount = 1331.10m,
-        Remittance = BelgianStructuredCommunication.Parse("+++090/9337/55493+++"),
+        Remittance = StructuredCommunication.Parse("+++090/9337/55493+++"),
     };
 
     [Test]

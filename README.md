@@ -5,7 +5,7 @@ They run completely in the browser: no server, no account, and the user's data s
 
 | App | What | Libraries |
 |---|---|---|
-| [`payqr`](apps/payqr) | Turns an invoice (PDF, UBL or photo) into a payment QR code, and remembers what was paid | netqr, netdata |
+| [`payqr`](apps/payqr) | Turns an invoice (PDF, UBL or photo) into a payment QR code, and remembers what was paid | netepc, netid, netdata |
 | [`validator`](apps/validator) | Finds typing errors in numbers: IBAN, structured reference, VAT number, payment card, EAN and more | netid |
 | `finance` | Planned: explore your transactions | netdata, netcsv |
 | `csv-workbench` | Planned: clean and query CSV files | netcsv, netdata |

@@ -1,6 +1,6 @@
 using System.Text.RegularExpressions;
 using CoCreative.Apps.Documents;
-using Net.Code.Qr;
+using Net.Code.EpcQr;
 
 namespace PayQr;
 
@@ -35,7 +35,8 @@ public sealed partial class PaymentForm
     {
         Id = payment.Id,
         Name = payment.Name,
-        Iban = Net.Code.Qr.Iban.Parse(payment.Iban).ToString("F"),
+        // An account that was saved with an earlier version can be refused now: then it is shown as it is, with the error.
+        Iban = Net.Code.Identifiers.Iban.TryParse(payment.Iban, out var iban) ? iban.ToString("F") : payment.Iban,
         Bic = payment.Bic,
         Amount = payment.Amount is { } amount ? Format.Amount(amount) : null,
         Reference = payment.Reference,
@@ -50,16 +51,16 @@ public sealed partial class PaymentForm
         var found = new Dictionary<string, string>();
         errors = found;
 
-        var hasIban = Net.Code.Qr.Iban.TryParse(Iban, out var iban);
+        var hasIban = Net.Code.Identifiers.Iban.TryParse(Iban, out var iban);
         if (!hasIban && !IsEmpty(Iban))
         {
             found[nameof(Iban)] = "This isn't a valid account number. Check it for a typing error.";
         }
 
-        Bic? bic = null;
+        Net.Code.Identifiers.Bic? bic = null;
         if (!IsEmpty(Bic))
         {
-            if (Net.Code.Qr.Bic.TryParse(Bic, out var parsed))
+            if (Net.Code.Identifiers.Bic.TryParse(Bic, out var parsed))
             {
                 bic = parsed;
             }
