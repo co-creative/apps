@@ -40,12 +40,12 @@ public class NumberKindTests
 
     [Test]
     [Arguments("IBAN", "BE72 0961 2345 6769", "needs 71")]
-    [Arguments("IBAN", "BE71 0961 2345 676", "has 16 characters, and this has 15")]
+    [Arguments("IBAN", "BE71 0961 2345 676", "15 characters instead of 16")]
     [Arguments("IBAN", "XX71 0961 2345 6769", "XX isn't")]
-    [Arguments("IBAN", "BE71 0961 2345 676é", "only letters and digits")]
+    [Arguments("IBAN", "BE71 0961 2345 676é", "can't have the character")]
     [Arguments("BIC", "GEBAQQBB", "QQ")]
     [Arguments("Structured reference", "+++090/9337/55494+++", "needs 93")]
-    [Arguments("Structured reference", "+++090/9337/5549+++", "12 digits, and this has 11")]
+    [Arguments("Structured reference", "+++090/9337/5549+++", "11 characters instead of 12")]
     [Arguments("Creditor reference", "RF19 5390 0754 7034", "needs 18")]
     [Arguments("Enterprise or VAT number", "BE 0202.239.952", "needs 51")]
     [Arguments("Enterprise or VAT number", "2202239951", "establishment")]
@@ -53,7 +53,7 @@ public class NumberKindTests
     [Arguments("Establishment number", "0202239951", "starts with 2 to 8")]
     [Arguments("SEPA creditor identifier", "DE97ZZZ09999999999", "needs 98")]
     [Arguments("Energy meter (EAN)", "541448820000123450", "check digit")]
-    [Arguments("Energy meter (EAN)", "641448820000123450", "starts with 54")]
+    [Arguments("Energy meter (EAN)", "641448820000123452", "starts with 54")]
     [Arguments("National register number", "85.07.30-033.29", "28 (born before 2000)")]
     [Arguments("Payment card", "4111 1111 1111 1112", "needs 1")]
     [Arguments("EAN / barcode", "5412345678909", "needs 8")]
@@ -81,7 +81,7 @@ public class NumberKindTests
     [Arguments("000229001", true, "29/02/2000", "male")]
     public async Task Reads_a_national_register_number(string digits, bool from2000, string born, string sex)
     {
-        var verdict = Check("National register number", digits + CheckDigits.Complement97((from2000 ? "2" : "") + digits));
+        var verdict = Check("National register number", digits + Complement97((from2000 ? "2" : "") + digits));
         await Assert.That(verdict.Error).IsNull();
         await Assert.That(verdict.Facts).Contains(new Line("Born", born));
         await Assert.That(verdict.Facts).Contains(new Line("Registered sex", sex));
@@ -96,8 +96,8 @@ public class NumberKindTests
     [Arguments("850730000", false)]
     public async Task Refuses_an_impossible_national_register_number(string digits, bool from2000)
     {
-        var verdict = Check("National register number", digits + CheckDigits.Complement97((from2000 ? "2" : "") + digits));
-        await Assert.That(verdict.Error).IsNotNull().And.StartsWith("The check digits are right");
+        var verdict = Check("National register number", digits + Complement97((from2000 ? "2" : "") + digits));
+        await Assert.That(verdict.Error).IsNotNull().And.Contains("date of birth");
     }
 
     [Test]
@@ -123,16 +123,7 @@ public class NumberKindTests
         }
     }
 
-    [Test]
-    public async Task Numbers_are_parsable_values()
-    {
-        await Assert.That(EnterpriseNumber.Parse("BE 0202.239.951")).IsEqualTo(EnterpriseNumber.Parse("202239951"));
-        await Assert.That(Isbn.Parse("0-306-40615-2")).IsEqualTo(Isbn.Parse("978-0-306-40615-7"));
-        await Assert.That(IbanNumber.Parse("BE71096123456769").ToString()).IsEqualTo("BE71 0961 2345 6769");
-        await Assert.That(IbanNumber.TryParse(null, null, out var none)).IsFalse();
-        await Assert.That(none.ToString()).IsEqualTo("");
-        await Assert.That(() => CardNumber.Parse("4111 1111 1111 1112")).Throws<FormatException>();
-    }
-
     private static Verdict Check(string kind, string text) => NumberKind.All.Single(k => k.Name == kind).Check(Text.Compact(text));
+
+    private static string Complement97(string digits) => (97 - long.Parse(digits) % 97).ToString("00");
 }

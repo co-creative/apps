@@ -16,7 +16,7 @@ public readonly record struct CardNumber(string Value) : INumber<CardNumber>
 
     public IReadOnlyList<Line> Forms => [new("On the card", Spaced), new("Only digits", Value)];
 
-    public static bool LooksLike(string compact) => Text.IsDigits(compact, 15, 16, 17, 18, 19) && !EnergyMeterEan.LooksLike(compact);
+    public static bool LooksLike(string compact) => Text.IsDigits(compact, 15, 16, 17, 18, 19) && !NumberKind.LooksLikeEnergyMeter(compact);
 
     public static string? Read(string compact, out CardNumber number)
     {

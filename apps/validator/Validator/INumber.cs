@@ -1,6 +1,6 @@
 namespace Validator;
 
-/// <summary>A number that can be checked. Every kind is a record struct that only holds a valid number when it was parsed.</summary>
+/// <summary>A number that Net.Code.Identifiers doesn't have. Every kind is a record struct that only holds a valid number when it was parsed.</summary>
 public interface INumber<TSelf> : IParsable<TSelf> where TSelf : struct, INumber<TSelf>
 {
     static abstract string Name { get; }

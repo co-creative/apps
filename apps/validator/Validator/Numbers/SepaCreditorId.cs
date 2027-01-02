@@ -15,7 +15,7 @@ public readonly partial record struct SepaCreditorId(string Value) : INumber<Sep
 
     public IReadOnlyList<Line> Facts =>
     [
-        new("Country", Countries.Iban[Value[..2]].Name),
+        new("Country", Countries.Iban[Value[..2]]),
         new("Business code", Value[4..7] == "ZZZ" ? "ZZZ (none)" : Value[4..7]),
         new("National identifier", Value[7..]),
     ];

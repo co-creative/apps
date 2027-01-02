@@ -18,11 +18,6 @@ internal static partial class Text
 
     public static bool IsDigits(string text, params ReadOnlySpan<int> lengths) => lengths.Contains(text.Length) && text.All(char.IsAsciiDigit);
 
-    public static string? WrongLength(string text, string what, int length) =>
-        !text.All(char.IsAsciiDigit) ? $"{what} has only digits."
-        : text.Length != length ? $"{what} has {length} digits, and this has {text.Length}."
-        : null;
-
     public static string? WrongDigits(string found, string expected) =>
         found == expected ? null : $"The check digits are {found}, but the rest of the number needs {expected}. There is a typing error somewhere.";
 
